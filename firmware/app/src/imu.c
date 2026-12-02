@@ -66,6 +66,7 @@ int imu_init(const struct imu *imu)
 	}
 	err = read_regs(imu, REG_WHO_AM_I, &id, 1);
 	if (err) {
+		LOG_ERR("%s: SPI read failed (%d)", imu->name, err);
 		return err;
 	}
 	if (id != WHO_AM_I_VAL) {

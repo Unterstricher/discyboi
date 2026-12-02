@@ -79,6 +79,12 @@ JLinkRTTViewer   # or JLinkRTTLogger: logs go over RTT (there's no UART)
 ```
 
 **LED at boot:** 3 blinks means everything is up. 10 fast blinks means an IMU didn't answer; the RTT log says which one.
+`probe-rs attach` after a reset often shows only MCUboot's lines: it re-attaches when the app sets up its own RTT block and misses what the app printed first. The app's boot log stays in RAM (a 4 KB buffer), so read it directly instead. The address is `_acUpBuffer` from `nm build/app/zephyr/zephyr.elf`:
+
+```sh
+probe-rs read --chip nRF54L15 b8 0x20000010 4096 | xxd -r -p | strings
+```
+
 
 ### Updates over Bluetooth
 
